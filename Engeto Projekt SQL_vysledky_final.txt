@@ -1,0 +1,77 @@
+# Engeto Projekt SQL
+
+## Zadání projektu  
+Připravit tabulku/datové podklady, ve které bude možné vidět porovnání dostupných potravin na základě průměrných příjmů za určité časové období. Dodatečným materiálem bude druhá tabulka s HDP dalších evropských států za stejné období.
+
+Primární tabulka je vytvořena ze základních sloupců, které ukazují:  
+- rok (`rok`),  
+- cenu potraviny (`cena_potraviny`),  
+- název potraviny (`potravina`),  
+- cena za jednotku (`cena_za_jednotku`),  
+- jednotka (`jednotka`),  
+- průměrná hodnota ceny potraviny za rok (`prumerna_cena`),  
+- průměrná mzda (`prumerna_mzda`) za daný rok v daném odvětví (`odvetvi`).
+
+Tato tabulka slouží jako podklad pro odpověď na předem definované výzkumné otázky.
+
+---
+
+## Výzkumné otázky
+
+### 1. Rostou v průběhu let mzdy ve všech odvětvích, nebo v některých klesají?
+
+**Odpověď:**  
+Ano, mzdy rostou. Při srovnání průměrné mzdy (`prumerna_mzda`) podle odvětví (`odvetvi`) vzhledem k předchozímu roku se neobjevila žádná hodnota jako klesající.
+
+---
+
+### 2. Kolik je možné si koupit litrů mléka a kilogramů chleba za první a poslední srovnatelné období?
+
+**Odpověď:**  
+- V roce 2006 bylo možné za průměrnou mzdu koupit **1282 kg** chleba konzumního kmínového.  
+- V roce 2018 to bylo **1340 kg**, což je **o 58 kg více**.
+  
+- U mléka polotučného pasterovaného:  
+  - V roce 2006 bylo možné koupit **1432 litrů**,  
+  - V roce 2018 **1639 litrů**, tedy **o 207 litrů více**.
+
+**Závěr:**  
+Lidé si mohli v roce 2018 za průměrnou mzdu dovolit koupit více základních potravin než v roce 2006, což značí zlepšení životní úrovně.
+
+---
+
+### 3. Která kategorie potravin zdražuje nejpomaleji?
+
+**Odpověď:**  
+Při srovnání průměrné ceny (`prumerna_cena`) potravin za jednotlivé roky a výpočtu meziročního procentuálního růstu (`mezirocni_percentualni_rust`) se ukázalo, že:
+
+- **Rajská jablka červená kulatá** měla v roce 2007 **meziroční pokles ceny o 30 %**.
+  
+**Závěr:**  
+Tato potravina vykázala nejpomalejší (a dokonce záporný) růst cen, tedy zdražuje nejpomaleji.
+
+---
+
+### 4. Existuje rok, ve kterém byl meziroční nárůst cen potravin výrazně vyšší než růst mezd (více než 10 %)?
+
+**Odpověď:**  
+Ano.  
+Při porovnání meziročního procentuálního růstu cen potravin (`percentualni_mezirocni_rust`) s růstem mezd (`percentualni_mezirocni_rust_mezd`) byl rozdíl vyšší než 10 % **v každém roce od 2006 do 2018**.
+
+---
+
+## Sekundární tabulka  
+
+Sekundární tabulka vznikla rozšířením primární tabulky o sloupce s HDP a dalšími zeměmi. HDP (`hdp`) a země (`zeme`) jsou propojeny s primární tabulkou přes sloupec (`rok`).
+
+---
+
+### 5. Má výška HDP vliv na změny ve mzdách a cenách potravin?
+
+**Otázka:**  
+Pokud HDP vzroste výrazněji v jednom roce, projeví se to na cenách potravin či mzdách ve stejném nebo následujícím roce výraznějším růstem?
+
+**Odpověď:**  
+Na základě dostupných dat **nelze odpovědět přímo Ano či Ne**.  
+Skript připravil data pro další analýzu ve formě grafů nebo trendových křivek, které by mohly poskytnout jednoznačnější odpověď.  
+Doporučené nástroje pro tuto analýzu jsou např. **Excel** nebo **Python**.
